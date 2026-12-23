@@ -1,0 +1,104 @@
+﻿CONECTOR PDV — ENTREGAS  (versão 1.0.0)
+=========================================
+
+O Conector liga o sistema de caixa (PDV) do seu computador ao app Entregas.
+Ele lê os produtos do PDV e manda para o catálogo da sua loja no Entregas,
+sozinho, a cada 1 minuto.
+
+Funciona em: Windows 10 e Windows 11.
+NÃO funciona no Windows 7 nem no Windows 8.
+
+
+1. COMO USAR
+------------
+1) Baixe o arquivo ConectorPDV.exe e salve no computador onde fica o PDV
+   (por exemplo, na Área de Trabalho).
+   - Computador antigo de 32 bits? Use o ConectorPDV_32bits.exe.
+2) Dê dois cliques no ConectorPDV.exe. Abre uma tela no navegador.
+3) Entre com o MESMO celular (ou e-mail) e a MESMA senha da loja no app Entregas.
+4) Clique no botão grande "Escanear". O Conector procura sozinho o banco de
+   dados do PDV. Pode levar alguns minutos.
+   - Se ele achar com "Confiança alta", já configura e começa a sincronizar.
+   - Senão, mostra a lista do que achou: clique em "Usar esta" no certo
+     (confira os produtos de exemplo), ou em "Ajustar colunas".
+   - Não achou? Vá em "Escolher manualmente", indique o arquivo do banco
+     (ou o servidor, usuário e senha) e escolha a tabela e as colunas
+     de código, nome, preço, estoque e foto. A prévia mostra como vai ficar.
+5) Pronto. Pode fechar a janela do navegador: o Conector continua
+   trabalhando escondido. Para ver a tela de novo, abra o ConectorPDV.exe outra vez.
+
+Por padrão ele "Inicia com o Windows": quando o computador liga, ele volta
+a sincronizar sozinho. Dá para desligar em Ajustes.
+Para parar de vez, use o botão "Encerrar".
+
+
+2. O QUE ELE ENVIA PARA O ENTREGAS (a cada 1 minuto)
+-----------------------------------------------------
+- Produtos novos do PDV (precisam ter nome e preço maior que zero).
+- Mudanças de preço e de estoque.
+- Nome do produto.
+- Fotos do PDV (quando o PDV tem foto ou uma pasta de fotos com o código no
+  nome do arquivo). As fotos são reduzidas para carregar rápido no app.
+  Fotos que você colocou à mão no app NÃO são trocadas.
+- Opcional (Ajustes): "Marcar removidos como indisponível" — produto que
+  sumiu do PDV fica indisponível no app (não é apagado).
+
+O intervalo pode ser mudado em Ajustes (o padrão é 1 minuto).
+Na aba "Histórico" aparecem o último sync, quantos produtos foram enviados,
+os erros e o registro (log).
+
+
+3. MÃO DUPLA (OPCIONAL — VEM DESLIGADO)
+---------------------------------------
+Em Ajustes há duas opções que ESCREVEM no banco do seu PDV. Só ligue se quiser:
+
+a) "Baixar no PDV as vendas do Entregas"
+   Cada venda feita pelo Entregas diminui o estoque do produto no PDV
+   (cancelamento devolve). Vale só para vendas feitas depois que você ligar.
+   Vendas que você já exportou em CSV pelo app não são baixadas de novo.
+
+b) "Enviar produtos novos do Entregas para o PDV"
+   Produto cadastrado no app que não existe no PDV é incluído lá
+   (só código, nome, preço e estoque). Nunca apaga nem altera produto do PDV.
+
+Antes de ligar, o Conector verifica se o seu banco permite isso e mostra o
+resultado na tela. Se o PDV controla estoque por "movimentações" ou a tabela
+é uma visão, ele NÃO escreve (para não deixar o estoque errado).
+
+ATENÇÃO: os campos fiscais (NCM, CFOP, CST, tributação) NÃO são preenchidos.
+Complete o cadastro no PDV antes de vender com nota fiscal.
+
+
+4. CÓPIA DE SEGURANÇA (BACKUP)
+------------------------------
+Antes da primeira escrita de cada dia no PDV, o Conector faz uma cópia do
+banco (SQLite e Firebird) na pasta:
+   %APPDATA%\ConectorPDV\backups
+Bancos em servidor (MySQL, SQL Server, PostgreSQL): use o backup do próprio
+servidor. Mesmo assim, recomendamos ter o seu backup normal do PDV em dia.
+Configurações e registro (log) ficam em %APPDATA%\ConectorPDV.
+
+
+5. BANCOS QUE ELE LÊ
+--------------------
+- Access (.mdb / .accdb): SÓ LEITURA. Envia os produtos para o Entregas,
+  mas NÃO faz a baixa de vendas nem inclui produtos no PDV.
+- SQLite, Firebird, MySQL/MariaDB, SQL Server, PostgreSQL: leitura e,
+  se você ligar, as opções de mão dupla.
+- Firebird precisa do servidor Firebird ligado (normalmente liga junto com o PDV).
+
+
+6. O WINDOWS MOSTROU "O WINDOWS PROTEGEU O SEU COMPUTADOR"?
+----------------------------------------------------------
+É o aviso do SmartScreen, comum em programas novos. Para abrir:
+   clique em "Mais informações" e depois em "Executar assim mesmo".
+Se o antivírus bloquear, permita o ConectorPDV.exe.
+
+
+7. PROBLEMAS COMUNS
+-------------------
+- "Celular/e-mail ou senha incorretos": use os mesmos dados do app Entregas.
+- "A senha da loja mudou": entre de novo na tela do Conector.
+- Não achou o banco: use "Escolher manualmente". Se não souber onde fica,
+  pergunte ao suporte do seu PDV onde está o banco de dados e a senha.
+- Nada aparece no app: veja a aba "Histórico" (os erros aparecem lá).
