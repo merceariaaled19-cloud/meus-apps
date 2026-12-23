@@ -3,20 +3,25 @@
   "subtitulo": "Baixe grátis os apps para Android, TV Box, iPhone e Windows.",
   "atualizado": "2026-12-23",
   "secoes": [
-    { "id": "apps", "titulo": "Apps" },
-    { "id": "donos", "titulo": "Para donos de loja / administradores" }
+    {
+      "id": "apps",
+      "titulo": "Apps"
+    },
+    {
+      "id": "donos",
+      "titulo": "Para donos de loja / administradores"
+    }
   ],
   "apps": [
     {
       "id": "pdv-mercadinho",
       "secao": "apps",
       "nome": "PDV Mercadinho",
-      "versao": "web",
+      "versao": "1.0",
       "icone": "icons/pdv.png",
       "emoji": "🧾",
       "descricao": "Caixa para mercadinho: vendas no balcão e controle de estoque, no celular, tablet ou PC.",
-      "apk": null,
-      "apk_nota": "APK em breve — use no navegador",
+      "apk": "apk/PDVMercadinho.apk",
       "web": "https://merceariaaled19-cloud.github.io/Meu-lanches/pdv/"
     },
     {
@@ -39,8 +44,7 @@
       "icone": "icons/enviador.png",
       "emoji": "📨",
       "descricao": "Envia seu currículo por e-mail para empresas com vagas abertas em Manaus.",
-      "apk": null,
-      "apk_nota": "Download em breve",
+      "apk": "apk/EnviadorDeCurriculo.apk",
       "web": null
     },
     {
@@ -122,9 +126,18 @@
       "web": null,
       "iphone_nota": "Só para Windows",
       "windows": [
-        { "rotulo": "Windows (64 bits)", "arquivo": "windows/ConectorPDV.exe" },
-        { "rotulo": "Windows 32 bits", "arquivo": "windows/ConectorPDV_32bits.exe" },
-        { "rotulo": "Instruções (LEIA-ME)", "arquivo": "windows/ConectorPDV-LEIA-ME.txt" }
+        {
+          "rotulo": "Windows (64 bits)",
+          "arquivo": "windows/ConectorPDV.exe"
+        },
+        {
+          "rotulo": "Windows 32 bits",
+          "arquivo": "windows/ConectorPDV_32bits.exe"
+        },
+        {
+          "rotulo": "Instruções (LEIA-ME)",
+          "arquivo": "windows/ConectorPDV-LEIA-ME.txt"
+        }
       ]
     }
   ]
