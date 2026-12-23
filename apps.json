@@ -1,0 +1,131 @@
+{
+  "titulo": "Meus Apps",
+  "subtitulo": "Baixe grátis os apps para Android, TV Box, iPhone e Windows.",
+  "atualizado": "2026-12-23",
+  "secoes": [
+    { "id": "apps", "titulo": "Apps" },
+    { "id": "donos", "titulo": "Para donos de loja / administradores" }
+  ],
+  "apps": [
+    {
+      "id": "pdv-mercadinho",
+      "secao": "apps",
+      "nome": "PDV Mercadinho",
+      "versao": "web",
+      "icone": "icons/pdv.png",
+      "emoji": "🧾",
+      "descricao": "Caixa para mercadinho: vendas no balcão e controle de estoque, no celular, tablet ou PC.",
+      "apk": null,
+      "apk_nota": "APK em breve — use no navegador",
+      "web": "https://merceariaaled19-cloud.github.io/Meu-lanches/pdv/"
+    },
+    {
+      "id": "me-contrata",
+      "secao": "apps",
+      "nome": "Me Contrata",
+      "versao": "web",
+      "icone": "icons/me-contrata.png",
+      "emoji": "💼",
+      "descricao": "Vagas de emprego reais por cidade, atualizadas todo dia.",
+      "apk": null,
+      "apk_nota": "Sem APK — use no navegador",
+      "web": "https://merceariaaled19-cloud.github.io/Meu-lanches/me-contrata/"
+    },
+    {
+      "id": "enviador-curriculo",
+      "secao": "apps",
+      "nome": "Enviador de Currículo",
+      "versao": "1.7",
+      "icone": "icons/enviador.png",
+      "emoji": "📨",
+      "descricao": "Envia seu currículo por e-mail para empresas com vagas abertas em Manaus.",
+      "apk": null,
+      "apk_nota": "Download em breve",
+      "web": null
+    },
+    {
+      "id": "dupla-vibe",
+      "secao": "apps",
+      "nome": "Dupla Vibe",
+      "versao": "1.0",
+      "icone": "icons/dupla-vibe.png",
+      "emoji": "💞",
+      "descricao": "App de encontros para casais: perfil com fotos, publicações e conversa.",
+      "apk": "apk/DuplaVibe.apk",
+      "web": "https://merceariaaled19-cloud.github.io/dupla-vibe/"
+    },
+    {
+      "id": "eikar-passageiro",
+      "secao": "apps",
+      "nome": "Eikar Passageiro",
+      "versao": "1.0",
+      "icone": "icons/eikar.png",
+      "emoji": "🚕",
+      "descricao": "Peça sua corrida pelo celular. Vai de Eikar!",
+      "apk": "apk/EikarPassageiro.apk",
+      "web": "https://merceariaaled19-cloud.github.io/eikar/"
+    },
+    {
+      "id": "eikar-motorista",
+      "secao": "apps",
+      "nome": "Eikar Motorista",
+      "versao": "1.0",
+      "icone": "icons/eikar-motorista.png",
+      "emoji": "🚗",
+      "descricao": "App do motorista Eikar: fique online, receba e faça corridas.",
+      "apk": "apk/EikarMotorista.apk",
+      "web": "https://merceariaaled19-cloud.github.io/eikar/motorista/"
+    },
+    {
+      "id": "entregas-loja",
+      "secao": "donos",
+      "nome": "Entregas (app da loja)",
+      "versao": "1.5",
+      "icone": "icons/entregas.png",
+      "emoji": "🛵",
+      "descricao": "Venda com entrega: produtos, pedidos, taxa por distância e impressão. Seus clientes compram pelo link da loja.",
+      "apk": "apk/Entregas.apk",
+      "web": "https://merceariaaled19-cloud.github.io/entregas/loja/"
+    },
+    {
+      "id": "entregas-admin",
+      "secao": "donos",
+      "nome": "Entregas Admin",
+      "versao": "1.4.1",
+      "icone": "icons/entregas-admin.png",
+      "emoji": "🛡️",
+      "descricao": "Painel do administrador do Entregas: aprova lojas, clientes e pedidos.",
+      "apk": "apk/EntregasAdmin.apk",
+      "web": "https://merceariaaled19-cloud.github.io/entregas/admin/"
+    },
+    {
+      "id": "dupla-vibe-admin",
+      "secao": "donos",
+      "nome": "Dupla Vibe Admin",
+      "versao": "1.1",
+      "icone": "icons/dupla-vibe-admin.png",
+      "emoji": "🛡️",
+      "descricao": "Painel do dono do Dupla Vibe: casais, pagamentos, planos e convites.",
+      "apk": "apk/DuplaVibeAdmin.apk",
+      "web": "https://merceariaaled19-cloud.github.io/dupla-vibe/admin.html"
+    },
+    {
+      "id": "conector-pdv",
+      "secao": "donos",
+      "nome": "Conector PDV",
+      "versao": "1.0.0",
+      "icone": null,
+      "emoji": "🔌",
+      "descricao": "Liga o PDV do computador ao Entregas: produtos, preço e estoque sozinhos. Windows 10 e 11.",
+      "apk": null,
+      "apk_nota": "Só para Windows",
+      "web": null,
+      "iphone_nota": "Só para Windows",
+      "windows": [
+        { "rotulo": "Windows (64 bits)", "arquivo": "windows/ConectorPDV.exe" },
+        { "rotulo": "Windows 32 bits", "arquivo": "windows/ConectorPDV_32bits.exe" },
+        { "rotulo": "Instruções (LEIA-ME)", "arquivo": "windows/ConectorPDV-LEIA-ME.txt" }
+      ]
+    }
+  ]
+}

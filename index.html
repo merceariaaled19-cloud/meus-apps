@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meus Apps — downloads grátis</title>
+<meta name="description" content="Baixe grátis os apps para Android, TV Box, iPhone e Windows.">
+<meta name="theme-color" content="#0f766e">
+<style>
+  :root{--bg:#f4f6f8;--card:#fff;--txt:#14202b;--muted:#5b6b7a;--pri:#0f766e;--pri2:#0d5f59;--line:#e3e8ee;--ios:#1f2937;--win:#2563eb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.4}
+  header{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;padding:28px 18px 26px;text-align:center}
+  header h1{margin:0 0 6px;font-size:1.7rem}
+  header p{margin:0;opacity:.92}
+  .free{display:inline-block;margin-top:12px;background:#fde047;color:#3b2f00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:.9rem}
+  main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+  h2{font-size:1.15rem;margin:26px 4px 12px;color:#0b3b38}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .top{display:flex;gap:14px;align-items:center}
+  .ico{width:60px;height:60px;border-radius:14px;flex:0 0 60px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:#eef2f5;overflow:hidden}
+  .ico img{width:100%;height:100%;object-fit:cover}
+  .name{font-weight:700;font-size:1.08rem}
+  .meta{color:var(--muted);font-size:.85rem;margin-top:2px}
+  .tag{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:700;margin-left:6px;vertical-align:middle}
+  .desc{margin:10px 0 12px;color:#334155;font-size:.95rem}
+  .btns{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:560px){.btns{grid-template-columns:1fr 1fr}}
+  .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:12px;padding:11px 12px;font-weight:700;font-size:.98rem;color:#fff;background:var(--pri);border:0;min-height:48px}
+  .btn:active{transform:scale(.99)}
+  .btn small{font-weight:500;font-size:.74rem;opacity:.9;margin-top:2px}
+  .btn.ios{background:var(--ios)}
+  .btn.web{background:#fff;color:var(--pri2);border:2px solid var(--pri)}
+  .btn.win{background:var(--win)}
+  .btn.off{background:#e9edf1;color:#8a97a5;cursor:not-allowed}
+  .help{background:#fffbea;border:1px solid #f5e08a;border-radius:16px;padding:16px;margin-top:26px}
+  .help h3{margin:0 0 8px;font-size:1.05rem}
+  .help ol{margin:6px 0 12px;padding-left:20px}
+  .help li{margin-bottom:4px}
+  .msg{text-align:center;color:var(--muted);padding:30px 10px}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Meus Apps</h1>
+  <p id="subtitulo">Baixe grátis os apps para Android, TV Box, iPhone e Windows.</p>
+  <span class="free">Tudo grátis</span>
+</header>
+<main>
+  <div id="lista"><p class="msg">Carregando apps…</p></div>
+
+  <section class="help" id="ajuda">
+    <h3>📱 Como instalar no Android (celular)</h3>
+    <ol>
+      <li>Toque em <b>Android / TV Box</b> no app que você quer. O arquivo .apk vai baixar.</li>
+      <li>Abra o arquivo baixado (na notificação ou na pasta Downloads).</li>
+      <li>Se aparecer aviso, toque em <b>Configurações</b> e ative <b>Permitir desta fonte</b> (fontes desconhecidas).</li>
+      <li>Volte e toque em <b>Instalar</b>. Pronto!</li>
+    </ol>
+    <h3>📺 Como instalar na TV Box</h3>
+    <ol>
+      <li><b>Pelo app Downloader:</b> instale o “Downloader” na loja da TV Box, abra e digite o endereço desta página. Escolha o app e toque em <b>Android / TV Box</b>.</li>
+      <li><b>Pelo pendrive:</b> baixe o .apk no computador ou celular, copie para o pendrive, ligue na TV Box e abra o arquivo pelo gerenciador de arquivos.</li>
+      <li>Se pedir, permita instalar de <b>fontes desconhecidas</b> nas configurações.</li>
+    </ol>
+    <h3>🍎 iPhone</h3>
+    <ol>
+      <li>Toque em <b>iPhone</b>: o app abre no Safari.</li>
+      <li>Toque em <b>Compartilhar</b> (quadrado com seta) → <b>Adicionar à Tela de Início</b>.</li>
+    </ol>
+  </section>
+</main>
+<footer id="rodape"></footer>
+
+<script>
+(function(){
+  var lista = document.getElementById('lista');
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(cls, label, sub, href, download){
+    var a = el(href ? 'a' : 'span', 'btn ' + (cls || ''));
+    a.appendChild(document.createTextNode(label));
+    if (sub) a.appendChild(el('small', null, sub));
+    if (href){
+      a.href = href;
+      if (download) a.setAttribute('download', '');
+      else { a.target = '_blank'; a.rel = 'noopener'; }
+    } else {
+      a.setAttribute('aria-disabled', 'true');
+    }
+    return a;
+  }
+  function fmtSize(bytes){
+    if (!bytes) return '';
+    return bytes >= 1048576 ? (bytes/1048576).toFixed(1).replace('.', ',') + ' MB'
+                            : Math.round(bytes/1024) + ' KB';
+  }
+  function fillSize(node, path, prefix){
+    fetch(path, {method:'HEAD', cache:'no-store'}).then(function(r){
+      var n = parseInt(r.headers.get('content-length') || '0', 10);
+      if (r.ok && n) node.textContent = prefix + fmtSize(n);
+    }).catch(function(){});
+  }
+
+  function card(app){
+    var c = el('article', 'card'); c.id = app.id || '';
+    var top = el('div', 'top');
+    var ico = el('div', 'ico');
+    if (app.icone){
+      var img = new Image(); img.alt = ''; img.loading = 'lazy'; img.src = app.icone;
+      img.onerror = function(){ ico.textContent = app.emoji || '📱'; };
+      ico.appendChild(img);
+    } else ico.textContent = app.emoji || '📱';
+    top.appendChild(ico);
+    var info = el('div');
+    var nm = el('div', 'name', app.nome);
+    nm.appendChild(el('span', 'tag', 'Grátis'));
+    info.appendChild(nm);
+    var ver = app.versao && app.versao !== 'web' ? 'Versão ' + app.versao : 'Versão web';
+    info.appendChild(el('div', 'meta', ver));
+    top.appendChild(info);
+    c.appendChild(top);
+    if (app.descricao) c.appendChild(el('p', 'desc', app.descricao));
+
+    var b = el('div', 'btns');
+    // Android / TV Box
+    if (app.apk){
+      var a = btn('', 'Android / TV Box', 'Baixar APK', app.apk, true);
+      b.appendChild(a);
+      fillSize(a.querySelector('small'), app.apk, 'Baixar APK · ');
+    } else {
+      b.appendChild(btn('off', 'Android / TV Box', app.apk_nota || 'Sem APK para Android'));
+    }
+    // iPhone
+    var iphoneUrl = app.iphone === false ? null : (app.iphone || app.web);
+    if (iphoneUrl){
+      b.appendChild(btn('ios', 'iPhone', 'Abre no Safari → Compartilhar → Adicionar à Tela de Início', iphoneUrl));
+    } else {
+      b.appendChild(btn('off', 'iPhone', app.iphone_nota || 'Não disponível para iPhone'));
+    }
+    // Windows
+    (app.windows || []).forEach(function(w){
+      var wb = btn('win', w.rotulo || 'Windows', 'Baixar', w.arquivo, true);
+      b.appendChild(wb);
+      if (/\.exe$/i.test(w.arquivo)) fillSize(wb.querySelector('small'), w.arquivo, 'Baixar · ');
+    });
+    // Navegador
+    if (app.web) b.appendChild(btn('web', 'Abrir no navegador', null, app.web));
+    c.appendChild(b);
+    return c;
+  }
+
+  fetch('apps.json?v=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(data){
+      if (data.titulo) { document.getElementById('titulo').textContent = data.titulo; document.title = data.titulo + ' — downloads grátis'; }
+      if (data.subtitulo) document.getElementById('subtitulo').textContent = data.subtitulo;
+      if (data.atualizado){
+        var p = data.atualizado.split('-');
+        document.getElementById('rodape').textContent = 'Atualizado em ' + (p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : data.atualizado);
+      }
+      lista.textContent = '';
+      var apps = (data.apps || []).filter(function(a){ return !a.oculto; });
+      var secoes = data.secoes && data.secoes.length ? data.secoes : [{id:'apps', titulo:'Apps'}];
+      var ids = secoes.map(function(s){ return s.id; });
+      secoes.forEach(function(s, i){
+        var items = apps.filter(function(a){ return (a.secao || secoes[0].id) === s.id || (i === 0 && ids.indexOf(a.secao) < 0); });
+        if (!items.length) return;
+        lista.appendChild(el('h2', null, s.titulo));
+        items.forEach(function(a){ lista.appendChild(card(a)); });
+      });
+    })
+    .catch(function(){
+      lista.innerHTML = '<p class="msg">Não foi possível carregar a lista de apps. Verifique a internet e recarregue a página.</p>';
+    });
+})();
+</script>
+</body>
+</html>
